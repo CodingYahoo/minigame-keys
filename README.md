@@ -32,3 +32,7 @@ Your keys are saved on your computer in `config/siege-keys.properties`.
 ## Build
 
 `build.sh` compiles it with `javac` against the installed game and Fabric loader; there is no Gradle project. `test/LayoutTest.java` checks the key logic.
+
+## Credits
+
+Made by [CodingYahoo](https://github.com/CodingYahoo) together with [Claude](https://claude.com/claude-code), who wrote the code.
