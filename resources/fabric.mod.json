@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "siege_keys",
+  "version": "1.0.0",
+  "name": "Siege Keys",
+  "description": "Lets you put every action of the Siege minigame on any key or mouse button. The keys only count while you play Siege; everywhere else the mod does nothing.",
+  "license": "MIT",
+  "environment": "client",
+  "icon": "icon.png",
+  "mixins": ["siegekeys.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "26.4.x", "java": ">=21" }
+}
