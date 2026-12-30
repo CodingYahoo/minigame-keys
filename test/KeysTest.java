@@ -1,4 +1,4 @@
-package siegekeys;
+package minigamekeys;
 
 import java.nio.file.*;
 import java.util.*;
