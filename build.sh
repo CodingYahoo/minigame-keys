@@ -16,7 +16,7 @@ print(os.pathsep.join(cp))
 P
 )"
 rm -rf "$H/out"; mkdir -p "$H/out"
-javac -nowarn -encoding UTF-8 -Xlint:-options -proc:none -source 21 -target 21 -cp "$CP" -d "$H/out" "$H"/src/siegekeys/*.java "$H"/src/siegekeys/mixin/*.java || exit 1
+javac -nowarn -encoding UTF-8 -Xlint:-options -proc:none -source 21 -target 21 -cp "$CP" -d "$H/out" "$H"/src/minigamekeys/*.java "$H"/src/minigamekeys/mixin/*.java || exit 1
 cp "$H"/resources/* "$H/LICENSE" "$H/out/"
 printf 'Fabric-Mapping-Namespace: official\n' > "$H/manifest.txt"
 jar --create --file "$H/MinigameKeys-2.0.0.jar" --manifest "$H/manifest.txt" --date 2026-01-01T00:00:00Z -C "$H/out" .

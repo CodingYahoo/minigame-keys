@@ -10,7 +10,7 @@ You can play every game without it, with Minecraft's normal controls.
 
 1. Have Minecraft **26.4.1** with the **Fabric loader** (0.16 or newer). Fabric API is not needed.
 2. Download `MinigameKeys-2.0.0.jar` from [Releases](../../releases/latest).
-3. Put it into your `mods` folder, delete `SiegeKeys-1.0.0.jar` if you have it, and start Minecraft again.
+3. Put it into your `mods` folder and start Minecraft again. If you have the old `SiegeKeys-1.0.0.jar`, delete it: Minecraft does not start with both.
 
 | Launcher | How |
 | --- | --- |
