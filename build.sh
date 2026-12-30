@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds SiegeKeys-1.0.0.jar with javac. Needs a JDK 25, Python, the game (26.4.1) in .minecraft
+# Builds MinigameKeys-2.0.0.jar with javac. Needs a JDK 25, Python, the game (26.4.1) in .minecraft
 # and the Fabric loader 0.20.1, for example from the Modrinth app. Both are only read.
 # Set MINECRAFT and LIBRARIES if yours are somewhere else.
 H="$(cd "$(dirname "${BASH_SOURCE[0]}")" && (pwd -W 2>/dev/null || pwd))"
@@ -19,5 +19,5 @@ rm -rf "$H/out"; mkdir -p "$H/out"
 javac -nowarn -encoding UTF-8 -Xlint:-options -proc:none -source 21 -target 21 -cp "$CP" -d "$H/out" "$H"/src/siegekeys/*.java "$H"/src/siegekeys/mixin/*.java || exit 1
 cp "$H"/resources/* "$H/LICENSE" "$H/out/"
 printf 'Fabric-Mapping-Namespace: official\n' > "$H/manifest.txt"
-jar --create --file "$H/SiegeKeys-1.0.0.jar" --manifest "$H/manifest.txt" --date 2026-01-01T00:00:00Z -C "$H/out" .
-rm -rf "$H/out" "$H/manifest.txt"; echo "built SiegeKeys-1.0.0.jar"
+jar --create --file "$H/MinigameKeys-2.0.0.jar" --manifest "$H/manifest.txt" --date 2026-01-01T00:00:00Z -C "$H/out" .
+rm -rf "$H/out" "$H/manifest.txt"; echo "built MinigameKeys-2.0.0.jar"
