@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "minigamekeys.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["CookieMixin", "KeyAccess", "KeyMappingMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

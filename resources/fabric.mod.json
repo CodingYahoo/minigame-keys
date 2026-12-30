@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "siege_keys",
+  "id": "minigame_keys",
   "version": "2.0.0",
   "name": "Minigame Keys",
   "description": "Lets you put every action of the server's minigames on any key or mouse button, with different keys for each game. They only count while you are in that game. Was called Siege Keys.",
   "license": "MIT",
   "environment": "client",
   "icon": "icon.png",
-  "mixins": ["siegekeys.mixins.json"],
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "26.4.x", "java": ">=21" }
+  "mixins": ["minigamekeys.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "26.4.x", "java": ">=21" },
+  "breaks": { "siege_keys": "*" }
 }
