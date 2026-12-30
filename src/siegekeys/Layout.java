@@ -3,26 +3,28 @@ package siegekeys;
 import java.util.*;
 import java.util.function.Function;
 
-/** Which key does what in Siege. An action without a key of its own follows Minecraft's own setting. */
+/** Which key does what in one game. An action without a key of its own follows Minecraft's own setting. */
 final class Layout {
     static final String NONE = "key.keyboard.unknown";
-    private final Map<Act, String> own = new EnumMap<>(Act.class);
+    private final List<Act> acts;
+    private final Map<String, String> own;
     private final Function<Act, String> usual;
 
-    Layout(Function<Act, String> usual) { this.usual = usual; }
+    /** own: the changed keys by the id of the action. It is written to, so whoever keeps it sees every change. */
+    Layout(List<Act> acts, Map<String, String> own, Function<Act, String> usual) { this.acts = acts; this.own = own; this.usual = usual; }
 
     boolean empty() { return own.isEmpty(); }
 
-    boolean changed(Act a) { return own.containsKey(a); }
+    boolean changed(Act a) { return own.containsKey(a.id()); }
 
     String key(Act a) {
-        String k = own.get(a);
+        String k = own.get(a.id());
         return k != null ? k : usual.apply(a);
     }
 
-    List<Act> acts(String key) {
+    List<Act> on(String key) {
         List<Act> l = new ArrayList<>(1);
-        if (!key.equals(NONE)) for (Act a : Act.values()) if (key.equals(key(a))) l.add(a);
+        if (!key.equals(NONE)) for (Act a : acts) if (key.equals(key(a))) l.add(a);
         return l;
     }
 
@@ -30,28 +32,14 @@ final class Layout {
     void set(Act a, String key) {
         String old = key(a);
         if (old.equals(key)) return;
-        List<Act> had = acts(key);
+        List<Act> had = on(key);
         put(a, key);
         for (Act b : had) { put(b, old); old = NONE; }
     }
 
-    private void put(Act a, String key) { if (key.equals(usual.apply(a))) own.remove(a); else own.put(a, key); }
+    private void put(Act a, String key) { if (key.equals(usual.apply(a))) own.remove(a.id()); else own.put(a.id(), key); }
 
     void clear() { own.clear(); }
-
-    void read(Properties p) {
-        own.clear();
-        for (Act a : Act.values()) {
-            String k = p.getProperty(a.name());
-            if (k != null && k.startsWith("key.")) own.put(a, k);
-        }
-    }
-
-    Properties write() {
-        Properties p = new Properties();
-        own.forEach((a, k) -> p.setProperty(a.name(), k));
-        return p;
-    }
 
     /** At most three letters, for the small boxes on the screen. */
     static String brief(String key, String name) {
